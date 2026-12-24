@@ -13,6 +13,9 @@ describe('legacy DOM predicates on maintained utility algorithms',()=>{
       expect(adapter.isCDATA(element)).toBe(false);expect(adapter.isText(element)).toBe(false);
       if(!('children' in element))throw Error('fixture element missing');
       const text=element.children[0]!;expect(adapter.isText(text)).toBe(true);
+      expect(adapter.hasChildren(text)).toBe(false);expect(adapter.isDocument(element)).toBe(false);
+      const xml=parse('<![CDATA[data]]>',{xmlMode:true});
+      expect(adapter.isCDATA(xml.children[0]!)).toBe(true);
       expect(adapter.getChildren(root)[0]).toBe(element);expect(adapter.textContent(element)).toBe('hello');
       expect(adapter.getElementsByTagName('p',root)).toEqual([element]);
     });
