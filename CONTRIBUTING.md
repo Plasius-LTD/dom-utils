@@ -35,14 +35,11 @@ access-controlled system. Do not add them to this repository or an npm package.
 
 ## What this project does
 
-`@plasius/dom-utils` provides a small, strongly-typed schema library:
-
-- A fluent field builder (e.g. `field().string().required()`),
-- Built-in validators for common standards (ISO/RFC/OWASP, etc.),
-- PII annotations + redaction utilities,
-- Type inference for safe, consistent entities across projects.
-
-Contributions typically fall into: new validators, field builder features, type improvements, docs, and tooling quality.
+`@plasius/dom-utils` provides a Node24 compatibility bridge over maintained DOM
+utilities. Delegate algorithms upstream and restore only the qualified legacy
+predicate exports. Contributions focus on consumer conformance, type/module
+compatibility, privacy/security, documentation and release tooling. Do not copy
+legacy algorithms or claim compatibility beyond tested consumers.
 
 ---
 
@@ -77,10 +74,9 @@ npm run test:watch
 
 ```bash
 npm run lint
-npm run format
 ```
 
-> Tip: set up your editor to run ESLint and Prettier on save.
+> Tip: use ESLint in your editor and follow adjacent formatting.
 
 ---
 
@@ -113,11 +109,11 @@ We label approachable tasks as **good first issue** and **help wanted**.
 
 **Commit messages** (Conventional Commits)
 
-- `feat: add ISO-3166 alpha-3 validator`
-- `fix: correct RFC5322 email regex edge-case`
-- `docs: expand PII redaction examples`
-- `refactor: simplify field builder pipeline`
-- `test: add cases for currency code`
+- `feat: expose maintained DOM predicates`
+- `fix: preserve selector traversal compatibility`
+- `docs: explain supported parser versions`
+- `refactor: clarify DOM predicate delegation`
+- `test: add legacy AST conformance cases`
 - `chore: bump dev deps`
 
 **Pull Requests**
@@ -142,17 +138,17 @@ We label approachable tasks as **good first issue** and **help wanted**.
 ## Coding standards
 
 - **Language:** TypeScript with `strict` types.
-- **Style:** ESLint + Prettier.
-- **Tests:** Prefer Vitest (or Jest) + `@testing-library/*` for React-facing bits.
+- **Style:** ESLint; follow adjacent formatting.
+- **Tests:** Vitest conformance and Node release/privacy tests; no React dependency.
 - **Public API:** Aim for backward compatibility; use SemVer and mark breaking changes clearly (`feat!:` or `fix!:`).
 - **Performance:** Avoid excessive allocations in hot paths; prefer immutable patterns but mind GC pressure.
 - **Docs:** Add TSDoc comments for exported types/functions.
 
-### Validators
+### Compatibility
 
-- Add tests covering common/edge cases.
-- Cite the source/standard (e.g., ISO/RFC) in comments.
-- Keep regexes readable (use `x`/comments where possible) and benchmark if complex.
+- Test old/new ASTs and real parser/selector/sitemap consumers.
+- Preserve node identity and delegated maintained algorithms.
+- Validate packed ESM/CJS/types and the independent consumer fixture.
 
 ### PII handling
 

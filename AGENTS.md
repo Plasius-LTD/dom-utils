@@ -127,7 +127,7 @@
 - Do not mark merge/release-bearing work complete until the relevant CI and CD gates have succeeded.
 
 ## 14. Package Creation Rules
-- Use `/Users/philliphounslow/plasius/schema` (`@plasius/schema`) as the baseline template when creating new `@plasius/*` packages.
+- Use `../schema` (`@plasius/schema`) as the baseline template when creating new `@plasius/*` packages.
 - Copy template runtime/tooling files at project creation: `.nvmrc` and `.npmrc`.
 - Create and maintain required package docs from the start:
   - `README.md`
