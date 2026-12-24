@@ -74,10 +74,9 @@ npm run test:watch
 
 ```bash
 npm run lint
-npm run format
 ```
 
-> Tip: set up your editor to run ESLint and Prettier on save.
+> Tip: use ESLint in your editor and follow adjacent formatting.
 
 ---
 
@@ -110,11 +109,11 @@ We label approachable tasks as **good first issue** and **help wanted**.
 
 **Commit messages** (Conventional Commits)
 
-- `feat: add ISO-3166 alpha-3 validator`
-- `fix: correct RFC5322 email regex edge-case`
-- `docs: expand PII redaction examples`
+- `feat: expose maintained DOM predicates`
+- `fix: preserve selector traversal compatibility`
+- `docs: explain supported parser versions`
 - `refactor: clarify DOM predicate delegation`
-- `test: add cases for currency code`
+- `test: add legacy AST conformance cases`
 - `chore: bump dev deps`
 
 **Pull Requests**
