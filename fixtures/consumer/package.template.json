@@ -1,0 +1,27 @@
+{
+  "name": "dom-compatibility-consumer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "domutils": "file:./adapter.tgz",
+    "cheerio": "1.2.0",
+    "sitemap-generator-cli": "7.5.0",
+    "htmlparser2": "12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6"
+  },
+  "overrides": {
+    "domutils": "$domutils",
+    "sitemap-generator": {
+      "cheerio": "1.2.0"
+    },
+    "parse5": "8.1.1",
+    "async": "^3.2.6",
+    "lodash": "^4.17.21",
+    "url-parse": "^1.5.10",
+    "css-select": "^6.0.0",
+    "css-what": "8.1.0"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "name": "@plasius/dom-utils",
+  "version": "0.0.0",
+  "description": "Node24 DOM utility compatibility bridge over the patched upstream engine.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "legal/CLA.md",
+    "legal/CORPORATE_CLA.md",
+    "legal/INDIVIDUAL_CLA.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "test": "vitest run && npm run test:tooling",
+    "test:watch": "vitest",
+    "test:privacy": "node --experimental-test-coverage --test-coverage-include=scripts/private-artifact-policy.cjs --test-coverage-lines=80 --test-coverage-functions=80 --test-coverage-branches=60 --test tests/private-artifact-policy.test.cjs",
+    "test:tooling": "c8 --include=\"scripts/**\" --reporter=lcov --reporter=text --reports-dir=coverage/tooling node --test tests/*.test.cjs tests/*.test.mjs",
+    "test:coverage": "vitest run --coverage",
+    "posttest:coverage": "npm run test:tooling && c8 --no-clean --check-coverage --lines=80 --functions=80 --branches=80 --statements=80 --include=\"scripts/**\" --reporter=lcov --reporter=text --reports-dir=coverage/tooling node scripts/verify-public-package.cjs && node -e \"const fs=require('node:fs'); fs.appendFileSync('coverage/lcov.info',fs.readFileSync('coverage/tooling/lcov.info'));\"",
+    "privacy:check": "node scripts/verify-private-artifacts.cjs",
+    "pack:check": "node scripts/release-changelog.mjs check CHANGELOG.md && npm run privacy:check && node scripts/verify-public-package.cjs",
+    "prepublishOnly": "npm run build && npm run pack:check",
+    "audit:npm": "npm audit --audit-level=high --omit=dev",
+    "clean": "node --input-type=module -e \"import {rmSync} from 'node:fs'; rmSync('dist',{recursive:true,force:true});\""
+  },
+  "author": "Plasius LTD <development@plasius.co.uk>",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Plasius-LTD/dom-utils.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Plasius-LTD/dom-utils/issues"
+  },
+  "homepage": "https://github.com/Plasius-LTD/dom-utils#readme",
+  "engines": {
+    "node": ">=24"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "domutils-upstream": "npm:domutils@4.1.0",
+    "domhandler": "6.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.6",
+    "@typescript-eslint/eslint-plugin": "^8.73.0",
+    "@typescript-eslint/parser": "^8.73.0",
+    "@vitest/coverage-v8": "^5.1.1",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.1",
+    "vite": "^8.3.8",
+    "c8": "^12.0.0",
+    "domutils": "file:.",
+    "cheerio": "1.2.0",
+    "htmlparser2": "12.0.0",
+    "legacy-htmlparser2": "npm:htmlparser2@10.1.0",
+    "sitemap-generator-cli": "7.5.0"
+  },
+  "overrides": {
+    "minimatch": "11.0.22",
+    "brace-expansion": "5.1.6",
+    "esbuild": "^0.28.1",
+    "domutils": "$domutils",
+    "sitemap-generator": {
+      "cheerio": "1.2.0"
+    },
+    "parse5": "8.1.1",
+    "glob": "npm:@plasius/glob@1.1.5",
+    "picomatch": "npm:@plasius/glob@1.1.5",
+    "async": "^3.2.6",
+    "lodash": "^4.17.21",
+    "url-parse": "^1.5.10",
+    "css-select": "^6.0.0",
+    "css-what": "8.1.0"
+  }
+}

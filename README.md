@@ -9,8 +9,11 @@ No vulnerable v3 algorithms are copied or backported. This does not claim full
 v3 or pre-Node-24 compatibility. Applications must qualify their actual selector,
 parser, serializer and mutation consumers before changing dependency resolution.
 
-Public package and alias usage will be documented with the qualified artifact.
-Do not adopt a candidate/private shim or an unverified registry version.
+After verified publication, import the public package or use its released
+version as the host's `domutils` dependency override. Keep the adapter's
+`domutils-upstream` alias unchanged. Do not adopt a candidate/private shim or an
+unverified registry version. The development `file:.` dependency is a self-alias
+used to exercise real selectors; it is not a production dependency.
 Publication uses main `cd.yml`, the production environment and npm Trusted
 Publishing only; there is no local publication or stored-token fallback.
 
@@ -18,6 +21,13 @@ The package has no I/O, telemetry, authority, global prototype mutation, DOM
 replacement, renderer, website or application coupling. Hosts retain input
 limits, parser choice and product rollout/admission. Keep untrusted document
 size/depth and processing deadlines bounded in the consuming service.
+
+For development, run `npm ci`, `npm run build`, `npm run typecheck`,
+`npm run lint`, `npm run test:coverage`, `npm run pack:check` and `npm audit`.
+Conformance covers older/newer ASTs, deep traversal, real selector/mutation/
+serialization and sitemap/nofollow behavior, plus public ESM/CJS exports. The
+[independent archive fixture](fixtures/consumer/README.md) checks a fresh install
+and TypeScript use of older selector nodes against the packed declarations.
 
 See [design](docs/design/dom-compatibility.md), [ADR](docs/adrs/0001-dom-compatibility.md),
 and [TDR](docs/tdrs/0001-node24-and-alias-boundary.md). Apache-2.0 adapter;
