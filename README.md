@@ -18,6 +18,12 @@ inventory.
 Publication uses main `cd.yml`, the production environment and npm Trusted
 Publishing only; there is no local publication or stored-token fallback.
 
+The owner-approved first-registration exception staged only the verified
+pipeline archive; it did not publish a usable library or approve the stage.
+Its version is reserved, and the exact repository/workflow/production trusted
+publisher is enrolled. See the [registration record](docs/adrs/0003-pipeline-archive-registration.md).
+Consumers must wait for a verified normal CD release.
+
 The package has no I/O, telemetry, authority, global prototype mutation, DOM
 replacement, renderer, website or application coupling. Hosts retain input
 limits, parser choice and product rollout/admission. Keep untrusted document

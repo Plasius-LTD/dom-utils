@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "packageName": "@plasius/dom-utils",
+  "repository": "Plasius-LTD/dom-utils",
+  "reservations": [
+    {
+      "version": "0.0.0",
+      "reason": "npm-staged-registration",
+      "stageId": "c8f1ae78-7208-4b45-a596-e67136650b7d",
+      "sourceCommit": "4a062b9e2d650d5163d490486f1e39d322f92cbd",
+      "workflowRunId": 51636208708,
+      "workflowRunAttempt": 1,
+      "artifactId": 17788681290,
+      "sha256": "3f329fc966dc61b5dfec3025ce1c25ff49aff34cee6b9d6ef44d8a6a9b032336"
+    }
+  ]
+}
