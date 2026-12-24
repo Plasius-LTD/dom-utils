@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Document the verified first usable release and obsolete-stage cleanup, keeping
+  the provider registration marker distinct from the published library.
+
 ## [0.0.1] - 2026-12-24
 
 - Record the owner-approved pipeline-archive registration and reserve its staged

@@ -1,7 +1,8 @@
 # @plasius/dom-utils
 
 Node 24+ compatibility bridge for the patched `domutils` 4.1.0 engine and six
-legacy DOM predicates used by existing selector consumers. Not yet released.
+legacy DOM predicates used by existing selector consumers. Verified registry
+release: `@plasius/dom-utils@0.0.1`.
 
 Delegate algorithms to upstream `domutils` and predicates to `domhandler`:
 `isTag`, `isCDATA`, `isText`, `isComment`, `isDocument`, and `hasChildren`.
@@ -9,8 +10,8 @@ No vulnerable v3 algorithms are copied or backported. This does not claim full
 v3 or pre-Node-24 compatibility. Applications must qualify their actual selector,
 parser, serializer and mutation consumers before changing dependency resolution.
 
-After verified publication, import the public package or use its released
-version as the host's `domutils` dependency override. Keep the adapter's
+Import the public package or use its verified released version as the host's
+`domutils` dependency override. Keep the adapter's
 `domutils-upstream` alias unchanged. Do not adopt a candidate/private shim or an
 unverified registry version. Real parser/selector consumers run in an independent
 archive installation, keeping their development graph outside the SDK runtime
@@ -22,7 +23,13 @@ The owner-approved first-registration exception staged only the verified
 pipeline archive; it did not publish a usable library or approve the stage.
 Its version is reserved, and the exact repository/workflow/production trusted
 publisher is enrolled. See the [registration record](docs/adrs/0003-pipeline-archive-registration.md).
-Consumers must wait for a verified normal CD release.
+Only verified normal CD releases are supported.
+
+Release `0.0.1` passed normal production CD, exact registry-byte verification,
+fresh archive and registry-alias consumers, strict types, full fixture audit,
+registry signatures and source/workflow provenance checks. The obsolete stage
+was rejected and its absence verified. npm's `0.0.0-stage` marker remains;
+`latest` selects `0.0.1`. Never consume the marker or reuse the reserved version.
 
 The package has no I/O, telemetry, authority, global prototype mutation, DOM
 replacement, renderer, website or application coupling. Hosts retain input
