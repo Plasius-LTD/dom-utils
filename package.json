@@ -39,7 +39,8 @@
     "pack:check": "node scripts/release-changelog.mjs check CHANGELOG.md && npm run privacy:check && node scripts/verify-public-package.cjs",
     "prepublishOnly": "npm run build && npm run pack:check",
     "audit:npm": "npm audit --audit-level=high --omit=dev",
-    "clean": "node --input-type=module -e \"import {rmSync} from 'node:fs'; rmSync('dist',{recursive:true,force:true});\""
+    "clean": "node --input-type=module -e \"import {rmSync} from 'node:fs'; rmSync('dist',{recursive:true,force:true});\"",
+    "pretypecheck": "npm run build"
   },
   "author": "Plasius LTD <development@plasius.co.uk>",
   "license": "Apache-2.0",
