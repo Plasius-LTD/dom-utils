@@ -12,8 +12,9 @@ parser, serializer and mutation consumers before changing dependency resolution.
 After verified publication, import the public package or use its released
 version as the host's `domutils` dependency override. Keep the adapter's
 `domutils-upstream` alias unchanged. Do not adopt a candidate/private shim or an
-unverified registry version. The development `file:.` dependency is a self-alias
-used to exercise real selectors; it is not a production dependency.
+unverified registry version. Real parser/selector consumers run in an independent
+archive installation, keeping their development graph outside the SDK runtime
+inventory.
 Publication uses main `cd.yml`, the production environment and npm Trusted
 Publishing only; there is no local publication or stored-token fallback.
 
@@ -24,6 +25,7 @@ size/depth and processing deadlines bounded in the consuming service.
 
 For development, run `npm ci`, `npm run build`, `npm run typecheck`,
 `npm run lint`, `npm run test:coverage`, `npm run pack:check` and `npm audit`.
+`npm run test:consumer` runs the bounded independent archive/type/security checks.
 Conformance covers older/newer ASTs, deep traversal, real selector/mutation/
 serialization and sitemap/nofollow behavior, plus public ESM/CJS exports. The
 [independent archive fixture](fixtures/consumer/README.md) checks a fresh install

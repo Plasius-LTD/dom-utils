@@ -1,13 +1,16 @@
 # Independent packed consumer
 
 This fixture checks the archive rather than the adapter source or development
-symlink. It uses a new parser, the current selector consumer and the actual
+graph. It uses old/new parsers, the current selector consumer and the actual
 sitemap discovery function. It makes no application or provider requests.
+`npm run test:consumer` automates the following procedure with bounded child
+processes, a complete fixture dependency audit and cleanup of its owned directory.
 
 1. Build and validate the package, then run `npm pack --ignore-scripts`.
 2. Copy these fixture files into an empty temporary directory. Copy the archive
    there as `adapter.tgz` and rename `package.template.json` to `package.json`.
 3. Run `npm install --ignore-scripts --no-audit --no-fund`, then
+   `npm audit --audit-level=low` and
    `node --test consumer.test.mjs`.
 4. Use the package's installed TypeScript compiler with `--noEmit --strict
    --module nodenext --target es2022 consumer.mts` to check the archive's types

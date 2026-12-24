@@ -5,10 +5,11 @@ The `domutils-upstream` alias points at the patched upstream version; public
 `domutils` overrides point only at the released adapter. Never override the
 internal alias back to the adapter. Keep dependencies exact and auditable.
 
-The development self-alias exercises the actual package exports. Typechecking
-real parser declarations therefore requires built package declarations first;
-`pretypecheck` builds them before the strict compiler check. Validate this from
-a clean `dist`, preserving the shared CI order and all type checks.
+Use a separate archive installation for parser/selector conformance. Keeping
+development consumers and self-references out of the SDK's dependency graph
+preserves its runtime inventory. Verify the generated SBOM includes both the
+patched engine and predicate helper. `pretypecheck` builds public declarations
+before strict checks; validate from clean `dist` without changing shared CI order.
 
 The adapter restores legacy predicates only. Downstream hosts qualify all other
 major-version behavior they use, preserve document limits and cancellation at
